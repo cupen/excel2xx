@@ -3,6 +3,7 @@
 
 Usage:
     excel2xx.py json    <excel> -o FILE [options]
+    excel2xx.py csv     <excel> -o FILE [--sheet=NAME] [options]
     excel2xx.py msgpack <excel> -o FILE [options]
     excel2xx.py mako    <excel> --template=FILE [options]
     excel2xx.py build   --from=DIR --to=DIR  [options]
@@ -16,6 +17,7 @@ Options:
     -h --help                      show this help infomation and exit.
     --version                      show version and exit.
     -o --output=FILE               output to file.
+    --sheet=NAME                   Sheet to export as CSV.
     --name-row=NAME_ROW            name row number. [default: 1]
     --type-row=TYPE_ROW            type row number. [default: 2]
     --desc-row=DESC_ROW            desc row number. [default: 3]
@@ -57,6 +59,8 @@ def main(args):
     if args["json"]:
         dest = dest or make_fname(src, ".json")
         export.toJson(excel, dest)
+    elif args["csv"]:
+        export.toCSV(excel, dest, sheet_name=args["--sheet"])
     elif args["msgpack"]:
         dest = dest or make_fname(src, ".msgp")
         export.toMsgPack(excel, dest)

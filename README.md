@@ -34,7 +34,7 @@ Excel 作为一款数据处理工具，做游戏数值简直易如反掌。于�
       例子： 1:100
 
  - 支持多种数据结构 e.g. list,dict, （tree 还有待探索）。
- - 支持导出到 json, msgpack.
+ - 支持导出到 json, msgpack, csv.
  - 支持导出到任意代码(需要使用 mako 模板脚本)。
 
 
@@ -90,7 +90,11 @@ $ pip install excel2xx
 
 
 ## CLI 示例（即将作废）
+CSV 每次导出一个工作表。只有一个工作表时可省略 `--sheet`，也可在 Python 中调用 `export.toCSV(excel, 'data.csv', sheet_name='Sheet1')`。
+首行是字段名，不输出类型和描述行。数组、对象用 JSON 表示，日期采用 ISO 格式。文件默认使用 UTF-8 编码，以逗号分隔。
+
 ```
+$ excel2xx csv example/test.xlsx   -o example/test.csv --sheet=Sheet1
 $ excel2xx json example/test.xls    -o example/test.json
 $ excel2xx msgpack example/test.xls -o example/test.msgpack
 $ excel2xx mako example/test.xls    -o example/test.lua  --template example/test.lua.mako
